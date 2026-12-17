@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}Student List | Student Record Management System{% endblock %}
+
+{% block content %}
+<style>
+    .student-list-table {
+        min-width: 1100px;
+    }
+
+    .student-list-table tbody tr {
+        transition: background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .student-list-table tbody tr:hover {
+        background-color: #f5f7ff;
+        box-shadow: inset 3px 0 #7048c8;
+    }
+</style>
+
+<section class="page-enter">
+    <div class="row align-items-end g-3 mb-4">
+        <div class="col-lg">
+            <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis mb-2 px-3 py-2">
+                Student directory
+            </span>
+            <h1 class="display-6 fw-bold mb-2">Student List</h1>
+            <p class="text-secondary mb-0">
+                Find and manage student records from one simple dashboard.
+            </p>
+        </div>
+        <div class="col-lg-auto">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <div class="surface-card px-3 py-2 d-flex align-items-center gap-2">
+                    <span class="fs-4 fw-bold text-primary">{{ total_students }}</span>
+                    <span class="small text-secondary">Total<br>students</span>
+                </div>
+                <a href="{% url 'add_student' %}" class="btn btn-gradient px-4 py-2">
+                    <span class="me-1" aria-hidden="true">+</span> Add New Student
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="surface-card p-3 p-md-4 mb-4">
+        <form method="get" action="{% url 'student_list' %}" role="search">
+            <label for="student-search" class="form-label fw-semibold small text-secondary">
+                Search students
+            </label>
+            <div class="input-group">
+                <input
+                    id="student-search"
+                    type="search"
+                    name="q"
+                    value="{{ q }}"
+                    class="form-control"
+                    placeholder="Search by name or roll number"
+                    aria-label="Search by student name or roll number"
+                >
+                <button class="btn btn-primary px-4" type="submit">Search</button>
+                {% if q %}
+                    <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">Clear</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <div class="surface-card overflow-hidden">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 px-3 px-md-4 py-3 border-bottom">
+            <div>
+                <h2 class="h5 fw-bold mb-1">Student records</h2>
+                <p class="small text-secondary mb-0">Select a row action to view or update a record.</p>
+            </div>
+            {% if q %}
+                <span class="badge rounded-pill bg-info-subtle text-info-emphasis px-3 py-2">
+                    Search: {{ q }}
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 student-list-table">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col" class="ps-3 ps-md-4">ID</th>
+                        <th scope="col">Roll Number</th>
+                        <th scope="col">Student Name</th>
+                        <th scope="col">Age</th>
+                        <th scope="col">Gender</th>
+                        <th scope="col">Department</th>
+                        <th scope="col">Email Address</th>
+                        <th scope="col">Phone Number</th>
+                        <th scope="col">Marks</th>
+                        <th scope="col" class="text-end pe-3 pe-md-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                        <tr class="student-table-row">
+                            <td class="ps-3 ps-md-4">
+                                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">
+                                    #{{ student.id }}
+                                </span>
+                            </td>
+                            <td class="text-nowrap">{{ student.roll_number }}</td>
+                            <td class="fw-semibold text-nowrap">{{ student.student_name }}</td>
+                            <td>{{ student.age }}</td>
+                            <td>
+                                <span class="badge rounded-pill bg-info-subtle text-info-emphasis">
+                                    {{ student.gender }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill text-bg-light border text-secondary">
+                                    {{ student.department }}
+                                </span>
+                            </td>
+                            <td class="text-break">{{ student.email }}</td>
+                            <td class="text-nowrap">{{ student.phone }}</td>
+                            <td class="text-nowrap">{{ student.marks }}</td>
+                            <td class="text-end pe-3 pe-md-4 text-nowrap">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                    <a
+                                        href="{% url 'edit_student' student.id %}"
+                                        class="btn btn-sm btn-outline-primary"
+                                    >
+                                        Edit
+                                    </a>
+                                    <form
+                                        method="post"
+                                        action="{% url 'delete_student' student.id %}"
+                                        class="d-inline"
+                                        onsubmit="return confirm('Delete this student record?');"
+                                    >
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="10" class="p-0">
+                                <div class="text-center px-4 py-5">
+                                    <div class="empty-state-mark mx-auto mb-3" aria-hidden="true">SR</div>
+                                    <h3 class="h5 fw-bold">No students found</h3>
+                                    <p class="text-secondary mb-4">
+                                        {% if q %}
+                                            Try a different name or roll number, or clear your search.
+                                        {% else %}
+                                            Add your first student to get the records started.
+                                        {% endif %}
+                                    </p>
+                                    {% if q %}
+                                        <a href="{% url 'student_list' %}" class="btn btn-outline-primary">
+                                            Clear search
+                                        </a>
+                                    {% else %}
+                                        <a href="{% url 'add_student' %}" class="btn btn-gradient px-4">
+                                            Add New Student
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

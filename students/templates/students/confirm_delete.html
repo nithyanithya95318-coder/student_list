@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete {{ student.student_name }} | Student Hub{% endblock %}
+
+{% block content %}
+<section class="confirm-page page-enter">
+    <div class="content-card confirm-card">
+        <span class="confirm-icon" aria-hidden="true">!</span>
+        <span class="section-kicker">DELETE STUDENT</span>
+        <h1>Are you sure?</h1>
+        <p class="confirm-copy">
+            You are about to permanently delete <strong>{{ student.student_name }}</strong>
+            <span class="roll-chip">{{ student.roll_number }}</span>. This action cannot be undone.
+        </p>
+        <form method="post" class="confirm-actions">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-lg">Yes, delete student</button>
+            <a href="{% url 'student_detail' student.id %}" class="btn btn-light btn-lg">Keep student</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

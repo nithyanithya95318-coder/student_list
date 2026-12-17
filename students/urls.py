@@ -1,0 +1,13 @@
+from django.urls import path
+
+from students import views
+
+
+urlpatterns = [
+    path('home/', views.home, name='home'),
+    path('', views.student_list, name='student_list'),
+    path('add/', views.add_student, name='add_student'),
+    path('<int:student_id>/', views.student_detail, name='student_detail'),
+    path('edit/<int:student_id>/', views.edit_student, name='edit_student'),
+    path('delete/<int:student_id>/', views.delete_student, name='delete_student'),
+]

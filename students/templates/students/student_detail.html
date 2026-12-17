@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.student_name }} | Student Hub{% endblock %}
+
+{% block content %}
+<section class="detail-page page-enter">
+    <div class="page-heading d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3">
+        <div>
+            <a href="{% url 'student_list' %}" class="back-link">← Back to students</a>
+            <h1 class="page-title mt-3">Student profile</h1>
+            <p class="page-subtitle mb-0">Student record and personal information.</p>
+        </div>
+        <div class="detail-actions">
+            <a href="{% url 'edit_student' student.id %}" class="btn btn-primary">Edit profile</a>
+            <a href="{% url 'delete_student' student.id %}" class="btn btn-outline-danger">Delete</a>
+        </div>
+    </div>
+
+    <div class="content-card profile-card">
+        <div class="profile-banner">
+            <span class="profile-avatar">{{ student.student_name|first|upper }}</span>
+            <div class="profile-intro">
+                <span class="section-kicker">STUDENT</span>
+                <h2>{{ student.student_name }}</h2>
+                <p>{{ student.department }} <span aria-hidden="true">·</span> Year {{ student.year_of_study }}</p>
+            </div>
+            <span class="roll-chip profile-roll">{{ student.roll_number }}</span>
+        </div>
+        <div class="profile-details">
+            <div class="profile-field"><span>Student name</span><strong>{{ student.student_name }}</strong></div>
+            <div class="profile-field"><span>Roll number</span><strong>{{ student.roll_number }}</strong></div>
+            <div class="profile-field"><span>Email address</span><strong><a href="mailto:{{ student.email }}">{{ student.email }}</a></strong></div>
+            <div class="profile-field"><span>Phone number</span><strong><a href="tel:{{ student.phone }}">{{ student.phone }}</a></strong></div>
+            <div class="profile-field"><span>Department</span><strong>{{ student.department }}</strong></div>
+            <div class="profile-field"><span>Year of study</span><strong>Year {{ student.year_of_study }}</strong></div>
+            <div class="profile-field"><span>Gender</span><strong>{{ student.gender }}</strong></div>
+            <div class="profile-field"><span>Date of birth</span><strong>{% if student.date_of_birth %}{{ student.date_of_birth|date:"F j, Y" }}{% else %}Not provided{% endif %}</strong></div>
+            <div class="profile-field profile-address"><span>Address</span><strong>{% if student.address %}{{ student.address|linebreaksbr }}{% else %}Not provided{% endif %}</strong></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

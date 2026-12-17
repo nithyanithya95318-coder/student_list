@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_heading }} | Student Hub{% endblock %}
+
+{% block content %}
+<section class="form-page page-enter">
+    <div class="page-heading">
+        <span class="eyebrow-pill"><span aria-hidden="true">✦</span> STUDENT PROFILE</span>
+        <h1 class="page-title mt-3">{{ page_heading }}</h1>
+        <p class="page-subtitle">Enter the student details below. Fields marked with * are required.</p>
+    </div>
+
+    <div class="content-card form-card">
+        <form method="post" novalidate data-prevent-double-submit>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="row g-4">
+                {% for field in form %}
+                    <div class="col-12 {% if field.name == 'address' %}col-md-12{% else %}col-md-6{% endif %}">
+                        <label class="form-label" for="{{ field.id_for_label }}">
+                            {{ field.label }}{% if field.field.required %}<span class="required-mark" aria-hidden="true"> *</span>{% endif %}
+                        </label>
+                        {{ field }}
+                        {% if field.help_text %}<div class="form-help">{{ field.help_text }}</div>{% endif %}
+                        {% for error in field.errors %}<div class="field-error" role="alert">{{ error }}</div>{% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">{% if student %}Save changes{% else %}Create student{% endif %}</button>
+                {% if student %}
+                    <a href="{% url 'student_detail' student.id %}" class="btn btn-light btn-lg">Cancel</a>
+                {% else %}
+                    <a href="{% url 'student_list' %}" class="btn btn-light btn-lg">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

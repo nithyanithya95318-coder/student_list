@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Student Hub{% endblock %}
+
+{% block content %}
+<section class="page-enter">
+    <div class="page-heading d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+        <div>
+            <span class="eyebrow-pill"><span aria-hidden="true">✦</span> YOUR CAMPUS, AT A GLANCE</span>
+            <h1 class="page-title mt-3">Dashboard</h1>
+            <p class="page-subtitle mb-0">A clear view of your student community and records.</p>
+        </div>
+        <a href="{% url 'student_list' %}" class="text-link">View all students <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="row g-3 g-xl-4 mb-4">
+        <div class="col-12 col-md-6 col-xl-4">
+            <article class="stat-card stat-card-violet">
+                <div class="stat-card-top">
+                    <span class="stat-icon" aria-hidden="true">♧</span>
+                    <span class="stat-trend">All records</span>
+                </div>
+                <p class="stat-label">Total students</p>
+                <p class="stat-number">{{ total_students }}</p>
+                <p class="stat-footnote">Student profiles in your directory</p>
+            </article>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4">
+            <article class="stat-card stat-card-blue">
+                <div class="stat-card-top">
+                    <span class="stat-icon" aria-hidden="true">⌘</span>
+                    <span class="stat-trend">Across campus</span>
+                </div>
+                <p class="stat-label">Departments</p>
+                <p class="stat-number">{{ total_departments }}</p>
+                <p class="stat-footnote">Distinct departments represented</p>
+            </article>
+        </div>
+        <div class="col-12 col-md-6 col-xl-4">
+            <a href="{% url 'add_student' %}" class="stat-card stat-card-add">
+                <span class="add-card-icon" aria-hidden="true">＋</span>
+                <span class="stat-label">Grow your directory</span>
+                <span class="add-card-title">Add a new student</span>
+                <span class="add-card-link">Create a profile <span aria-hidden="true">→</span></span>
+            </a>
+        </div>
+    </div>
+
+    <section class="content-card">
+        <div class="section-header">
+            <div>
+                <span class="section-kicker">RECENTLY ADDED</span>
+                <h2 class="section-title">Latest students</h2>
+            </div>
+            <a href="{% url 'student_list' %}" class="btn btn-soft">Browse directory <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="recent-list">
+            {% for student in recent_students %}
+                <a class="recent-student" href="{% url 'student_detail' student.id %}">
+                    <span class="student-avatar">{{ student.student_name|first|upper }}</span>
+                    <span class="recent-student-main">
+                        <strong>{{ student.student_name }}</strong>
+                        <small>{{ student.roll_number }} <span aria-hidden="true">·</span> {{ student.department }}</small>
+                    </span>
+                    <span class="year-chip">Year {{ student.year_of_study }}</span>
+                    <span class="recent-arrow" aria-hidden="true">→</span>
+                </a>
+            {% empty %}
+                <div class="empty-state">
+                    <span class="empty-state-icon" aria-hidden="true">♧</span>
+                    <h3>No students yet</h3>
+                    <p>Add the first student to start building your directory.</p>
+                    <a href="{% url 'add_student' %}" class="btn btn-primary">Add your first student</a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}
